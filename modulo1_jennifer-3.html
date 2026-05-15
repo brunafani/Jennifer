@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 1: Consultoria Acadêmica para um Futuro Feminista</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --ink: #1A1612;
+    --rose: #C9636A;
+    --rose-light: #F2D4D6;
+    --rose-pale: #FBF0F0;
+    --sage: #4A6741;
+    --sage-light: #D6E4D4;
+    --gold: #B8872A;
+    --gold-light: #F5E8C8;
+    --slate: #3D4A5C;
+    --slate-light: #D4DCE8;
+    --muted: #7A6F65;
+    --border: #E2D8CE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* ── CAPA ── */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .cover-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: .4;
+    pointer-events: none;
+  }
+
+  .cover-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,99,106,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,99,106,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .cover-accent {
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,99,106,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-accent2 {
+    position: absolute;
+    bottom: 60px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,103,65,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 72px;
+    max-width: 860px;
+  }
+
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .cover-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--rose);
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(250,247,242,.55);
+    margin-bottom: 56px;
+    line-height: 1.4;
+  }
+
+  .cover-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cover-meta-row {
+    font-size: 13px;
+    color: rgba(250,247,242,.45);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .04em;
+  }
+  .cover-meta-row span {
+    color: rgba(250,247,242,.75);
+  }
+
+  .cover-footer {
+    position: relative;
+    z-index: 2;
+    padding: 28px 72px;
+    border-top: 1px solid rgba(250,247,242,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-footer-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(250,247,242,.3);
+    letter-spacing: .08em;
+  }
+
+  .cover-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--rose);
+    background: rgba(201,99,106,.12);
+    border: 1px solid rgba(201,99,106,.25);
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: .06em;
+  }
+
+  /* ── BODY WRAPPER ── */
+  .body-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 48px 120px;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 80px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color .2s;
+  }
+  .checklist li:hover { border-color: var(--rose); }
+  .check-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--rose);
+    background: var(--rose-pale);
+    border: 1px solid var(--rose-light);
+    border-radius: 50%;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+  .check-text { padding-top: 3px; }
+
+  /* ── CARTA ── */
+  .letter-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+  }
+  .letter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .letter-value {
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .letter-body {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+  .letter-sig {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .letter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .letter-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+    background: transparent;
+  }
+  .letter-tab.active {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: white;
+  }
+  .letter-content { display: none; }
+  .letter-content.active { display: block; }
+
+  /* ── PROFILE CARD ── */
+  .profile-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .profile-header {
+    background: var(--ink);
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .profile-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--rose);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .profile-role {
+    font-size: 13px;
+    color: rgba(250,247,242,.5);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .04em;
+  }
+  .profile-body { padding: 32px 36px; }
+  .profile-row {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .profile-row:last-child { border-bottom: none; }
+  .profile-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    width: 120px;
+    flex-shrink: 0;
+    padding-top: 2px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .profile-val { color: var(--ink); }
+
+  /* ── PUBLICAÇÕES ── */
+  .pub-list { display: flex; flex-direction: column; gap: 14px; }
+  .pub-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .pub-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--rose);
+    background: var(--rose-pale);
+    border: 1px solid var(--rose-light);
+    border-radius: 6px;
+    height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 500;
+  }
+  .pub-title { font-weight: 500; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+  .pub-meta { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 6px; }
+  .pub-rel {
+    font-size: 12px;
+    color: var(--sage);
+    background: var(--sage-light);
+    border-radius: 6px;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  /* ── CONCEITOS ── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .concept-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .concept-card:nth-child(1) { border-top: 3px solid var(--rose); }
+  .concept-card:nth-child(2) { border-top: 3px solid var(--sage); }
+  .concept-card:nth-child(3) { border-top: 3px solid var(--gold); }
+  .concept-card:nth-child(4) { border-top: 3px solid var(--slate); }
+  .concept-card:nth-child(5) { border-top: 3px solid var(--rose); }
+  .concept-card:nth-child(6) { border-top: 3px solid var(--sage); }
+  .concept-card:nth-child(7) { border-top: 3px solid var(--gold); }
+  .concept-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .concept-en {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: .04em;
+  }
+  .concept-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ── FIT ── */
+  .fit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .fit-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .fit-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--rose);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .fit-label { font-weight: 500; font-size: 13px; margin-bottom: 3px; }
+  .fit-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  /* ── CALENDÁRIO ── */
+  .cal-wrap { display: flex; flex-direction: column; gap: 0; }
+  .cal-month-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cal-month-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .cal-items { display: flex; flex-direction: column; gap: 10px; }
+  .cal-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 16px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cal-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .cal-item.done::before { background: #4A6741; }
+  .cal-item.now::before { background: #378ADD; }
+  .cal-item.urgent::before { background: #D85A30; }
+  .cal-item.deadline::before { background: #E24B4A; }
+  .cal-item.interview::before { background: #7F77DD; }
+  .cal-item.enroll::before { background: #1D9E75; }
+
+  .cal-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-top: 2px;
+  }
+  .cal-title {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .cal-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .cal-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .badge-done { background: var(--sage-light); color: var(--sage); }
+  .badge-now { background: #E6F1FB; color: #185FA5; }
+  .badge-urgent { background: #FAECE7; color: #993C1D; }
+  .badge-deadline { background: #FCEBEB; color: #A32D2D; }
+  .badge-interview { background: #EEEDFE; color: #534AB7; }
+  .badge-enroll { background: #E1F5EE; color: #0F6E56; }
+
+  /* ── LEITURAS ── */
+  .reading-list { display: flex; flex-direction: column; gap: 12px; }
+  .reading-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .reading-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--gold-light);
+    border: 1px solid #E8D4A0;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .reading-title { font-weight: 500; font-size: 13.5px; color: var(--ink); margin-bottom: 3px; }
+  .reading-meta { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 6px; }
+  .reading-why { font-size: 12.5px; color: var(--slate); line-height: 1.55; }
+
+  /* ── ORIENTAÇÕES ── */
+  .tip-box {
+    background: var(--rose-pale);
+    border: 1px solid var(--rose-light);
+    border-radius: 16px;
+    padding: 32px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tip-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: var(--rose-light);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .tip-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--rose);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .tip-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.75;
+    position: relative;
+  }
+
+  /* ── PRÓXIMAS TAREFAS ── */
+  .tasks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .task-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .task-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: .06;
+  }
+  .task-card.mod2::after { background: var(--rose); }
+  .task-card.mod3::after { background: var(--sage); }
+  .task-card.mod4::after { background: var(--gold); }
+  .task-card.mod5::after { background: var(--slate); }
+
+  .task-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .task-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .task-items { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .task-items li {
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .task-items li::before {
+    content: '·';
+    color: var(--rose);
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-top: 1px;
+  }
+
+  /* ── ALINHAMENTO ── */
+  .align-box {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 48px 52px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .align-box::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,99,106,.15) 0%, transparent 70%);
+  }
+  .align-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .align-para {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(250,247,242,.75);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .align-para strong { color: var(--cream); font-weight: 500; }
+  .align-para em { color: var(--rose); font-style: italic; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 60px 0;
+  }
+
+  /* ── PAGE BREAK ── */
+  @media print {
+    .cover { page-break-after: always; min-height: 100vh; }
+    .body-wrap { padding: 48px; }
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: .06em;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .15s;
+  }
+  .print-btn:hover { background: var(--rose); }
+  @media print { .print-btn { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CAPA
+══════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-noise"></div>
+  <div class="cover-grid"></div>
+  <div class="cover-accent"></div>
+  <div class="cover-accent2"></div>
+
+  <div class="cover-content">
+    <div class="cover-label">Consultoria Acadêmica · Módulo 1</div>
+
+    <h1 class="cover-title">
+      Para um<br>
+      <em>Futuro</em><br>
+      Feminista
+    </h1>
+
+    <p class="cover-subtitle">
+      Primeiro Contato com a Diva na Itália
+    </p>
+
+    <div class="cover-meta">
+      <div class="cover-meta-row">Curadoria por <span>Bruna Fani Duarte Rocha</span></div>
+      <div class="cover-meta-row">Para <span>Jennifer Morel Hartmann</span></div>
+      <div class="cover-meta-row">Maio de <span>2026</span></div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-footer-text">NASP-SOMET · Prof.ª Laura Sartori · Università di Bologna</div>
+    <div class="cover-tag">Módulo 1 de ∞</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     BODY
+══════════════════════════════════════════════════════════════ -->
+<div class="body-wrap">
+
+  <!-- ── PARA A JENNIFER ── -->
+  <div class="section">
+    <div class="section-label">Antes de tudo</div>
+    <h2 class="section-title">Jennifer, <em>você já tem muito.</em></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:32px;">
+      <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:20px 22px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--rose);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Dado de campo</div>
+        <div style="font-size:13.5px;color:var(--ink);line-height:1.6;">Você já faz a pesquisa que quer propor. O CIJ + UNESCO não é interesse de pesquisa, é dado de campo real.</div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:20px 22px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--sage);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Bologna no currículo</div>
+        <div style="font-size:13.5px;color:var(--ink);line-height:1.6;">Você estudou lá, tirou 110 e lode. Não é candidata de fora chegando às cegas. Você está voltando.</div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:20px 22px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Perfil raro</div>
+        <div style="font-size:13.5px;color:var(--ink);line-height:1.6;">Quatro idiomas, trajetória de Florianópolis à UNESCO. Isso não é comum. Isso é diferencial.</div>
+      </div>
+    </div>
+
+    <div style="background:var(--rose-pale);border:1px solid var(--rose-light);border-radius:14px;padding:24px 28px;margin-bottom:14px;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--rose);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">O que ainda precisa ser construído</div>
+      <p style="font-size:13.5px;color:var(--ink);line-height:1.75;margin-bottom:10px;">O projeto ainda não está pronto para o NASP. Faltam objetivo geral claro, perguntas analíticas, hipóteses e precisão metodológica. Isso não é um problema grave, é um problema resolvível. Mas precisa ser resolvido antes do edital abrir, e o <strong>edital abre em semanas.</strong></p>
+      <p style="font-size:13.5px;color:var(--ink);line-height:1.75;">E tem uma informação importante: o NASP <strong>não exige</strong> contato prévio com a orientadora. O e-mail para a Sartori é uma jogada estratégica, não um pré-requisito. O que decide a admissão é o projeto e a entrevista com a banca.</p>
+    </div>
+  </div>
+
+  <!-- ── CHECKLIST ── -->
+  <div class="section">
+    <div class="section-label">Passo a passo do módulo</div>
+    <h2 class="section-title">O que vamos fazer <em>juntas</em></h2>
+    <ul class="checklist">
+      <li><div class="check-num">1</div><div class="check-text">Reunião de diagnóstico conversa inicial para entender seu perfil acadêmico, área de pesquisa e objetivos com o doutorado na Itália</div></li>
+      <li><div class="check-num">2</div><div class="check-text">Pesquisa sobre a orientadora levantamento da linha de pesquisa, projetos em andamento e perfil de orientação da Prof.ª Laura Sartori</div></li>
+      <li><div class="check-num">3</div><div class="check-text">Análise de fit mapeamento do alinhamento entre o seu projeto e o trabalho dela</div></li>
+      <li><div class="check-num">4</div><div class="check-text">Redação do e-mail elaboração do primeiro contato em inglês, com estratégia de abordagem definida</div></li>
+      <li><div class="check-num">5</div><div class="check-text">Revisão e ajustes uma rodada de refinamento do e-mail com base no seu retorno</div></li>
+      <li><div class="check-num">6</div><div class="check-text">Orientações de envio melhor horário, formato e o que fazer se não houver resposta</div></li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── PERFIL ── -->
+  <div class="section">
+    <div class="section-label">Parte 1</div>
+    <h2 class="section-title">Perfil da <em>Diva</em></h2>
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-avatar">LS</div>
+        <div>
+          <div class="profile-name">Laura Sartori</div>
+          <div class="profile-role">Full Professor · Università di Bologna</div>
+        </div>
+      </div>
+      <div class="profile-body">
+        <div class="profile-row"><div class="profile-key">Departamento</div><div class="profile-val">Ciências Políticas e Sociais, GSPS-05/A Sociologia Geral</div></div>
+        <div class="profile-row"><div class="profile-key">E-mail</div><div class="profile-val">l.sartori@unibo.it</div></div>
+        <div class="profile-row"><div class="profile-key">ORCID</div><div class="profile-val">0000-0002-4490-6686</div></div>
+        <div class="profile-row"><div class="profile-key">Focos atuais</div><div class="profile-val">IA e implicações sociais · Gestão algorítmica · Economia de plataformas · Estilos de vida digital</div></div>
+        <div class="profile-row"><div class="profile-key">Projetos</div><div class="profile-val"><strong>AEQUITAS</strong> (Horizon Europe) — discriminação algorítmica com recorte de gênero, LGBTQI+ e raça<br><strong>FAIR</strong> (PNRR-PE1) — IA na prática clínica médica<br><strong>NUE</strong> (PRIN2022) — economia urbana e transições verde e digital</div></div>
+        <div class="profile-row"><div class="profile-key">Editorial</div><div class="profile-val">Conselho editorial da revista internacional <em>Sociology</em></div></div>
+        <div class="profile-row"><div class="profile-key">NASP</div><div class="profile-val">Membro do NASP-SOMET desde outubro de 2023 — linha de Trabalho e Organizações</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── PUBLICAÇÕES ── -->
+  <div class="section">
+    <div class="section-label">Parte 2</div>
+    <h2 class="section-title">10 publicações que <em>importam para você</em></h2>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-num">1</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1162/euso_a_00035" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">Sociotechnical imaginaries of social inequality in the design and use of AI recruitment technology</a></div>
+          <div class="pub-meta">Collett, C.; Sartori, L. European Societies, 2025. Open Access.</div>
+          <div class="pub-rel">Imaginários sociotécnicos e viés de gênero em sistemas algorítmicos</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">2</div>
+        <div>
+          <div class="pub-title"><a href="https://scholar.google.com/scholar?q=FAIRBRIDGE+AI+fairness+socio-legal+technical+HICSS+2025+Sartori" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">AI-fairness: the FAIRBRIDGE approach to practically bridge the gap between socio-legal and technical perspectives</a></div>
+          <div class="pub-meta">Ciatto, G.; Matteini, M.; Sartori, L. et al. HICSS 2025, IEEE.</div>
+          <div class="pub-rel">Lacuna socio-legal/técnica na fairness algorítmica</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">3</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.4324/9781032617190-8" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">Algorithmic Management: invisible boss or ghost work?</a></div>
+          <div class="pub-meta">Arcidiacono, D.; Sartori, L. Routledge, 2024. Open Access.</div>
+          <div class="pub-rel">Gestão algorítmica invisível · shadowbanning e moderação opaca</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">4</div>
+        <div>
+          <div class="pub-title"><a href="https://www.mulino.it/isbn/9788815378507" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">Economia digitale e consumi: algoritmi, piattaforme e disuguaglianza</a></div>
+          <div class="pub-meta">Sartori, L.; Aiello, G. Il Mulino, 2024.</div>
+          <div class="pub-rel">Desigualdades algorítmicas no consumo digital</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">5</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1007/s10676-022-09624-3" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">A sociotechnical perspective for the future of AI: narratives, inequalities, and human control</a></div>
+          <div class="pub-meta">Sartori, L.; Theodorou, A. Ethics and Information Technology, 2022. Open Access.</div>
+          <div class="pub-rel">Algoritmos como "lupas" que amplificam desigualdades existentes</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">6</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1007/s00146-022-01422-1" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">Minding the gap(s): public perceptions of AI and socio-technical imaginaries</a></div>
+          <div class="pub-meta">Sartori, L.; Bocca, G. AI & Society, 2022. Open Access.</div>
+          <div class="pub-rel">Como usuários percebem e reagem à moderação algorítmica</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">7</div>
+        <div>
+          <div class="pub-title"><a href="https://www.mulino.it/isbn/9788815290717" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">Il nostro digitale quotidiano</a></div>
+          <div class="pub-meta">Barra, L.; Sartori, L. Il Mulino, 2022.</div>
+          <div class="pub-rel">O digital como infraestrutura cotidiana enquadramento sociológico amplo</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">8</div>
+        <div>
+          <div class="pub-title"><a href="https://scholarspace.manoa.hawaii.edu/items/b2cb83c3-a3c8-4da9-90f0-aebaec5218d6" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">In Search for (the Lost) Smartness in Smart Cities: Consumers or Citizens?</a></div>
+          <div class="pub-meta">Sartori, L.; Arcidiacono, D. HICSS 2021. Open Access.</div>
+          <div class="pub-rel">Direito ao acesso à informação de saúde online</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">9</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.13128/smp-12624" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">Quale genere di astensionismo? La partecipazione elettorale delle donne in Italia nel periodo 1948–2018</a></div>
+          <div class="pub-meta">Tuorto, D.; Sartori, L. SocietàMutamentoPolitica, 2020. Open Access.</div>
+          <div class="pub-rel">Familiaridade de Sartori com análise de gênero em contextos políticos</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">10</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1093/sp/jxx008" target="_blank" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;">The Social Roots of the Gender Gap in Political Participation</a></div>
+          <div class="pub-meta">Sartori, L.; Tuorto, D.; Ghigi, R. Social Politics, 2017. Open Access.</div>
+          <div class="pub-rel">Coautoria com Rossella Ghigi (Diretora do Centro de Gênero de Bologna)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── CONCEITOS ── -->
+  <div class="section">
+    <div class="section-label">Parte 3</div>
+    <h2 class="section-title">Os conceitos que <em>conectam vocês duas</em></h2>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-name">Imaginários sociotécnicos</div>
+        <div class="concept-en">Sociotechnical imaginaries</div>
+        <div class="concept-desc">Como narrativas coletivas sobre tecnologia moldam seu design e impactos. Chave para analisar como Instagram e TikTok constroem e legitimam suas políticas de moderação.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-name">Desigualdade algorítmica</div>
+        <div class="concept-en">Algorithmic inequality</div>
+        <div class="concept-desc">Produção de desigualdades de gênero e raça mediadas por sistemas algorítmicos. Base para compreender a supressão desproporcional de conteúdo de saúde sexual.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-name">Gestão algorítmica</div>
+        <div class="concept-en">Algorithmic management</div>
+        <div class="concept-desc">Controle invisível mediado por algoritmos. Aplicável diretamente ao shadowbanning e à moderação opaca em plataformas digitais.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-name">Fairness algorítmica</div>
+        <div class="concept-en">AI fairness</div>
+        <div class="concept-desc">Lacuna entre perspectivas socio-legais e técnicas sobre o que significa um algoritmo "justo". Conceito central do projeto AEQUITAS.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-name">Economia de plataformas</div>
+        <div class="concept-en">Platform economy</div>
+        <div class="concept-desc">Plataformas digitais como atores econômicos que organizam relações sociais e distribuição de informação, incluindo saúde sexual.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-name">Perspectiva sociotécnica</div>
+        <div class="concept-en">Sociotechnical perspective</div>
+        <div class="concept-desc">Recusa separar o técnico do social. Orienta a análise das DSA transparency reports e das community guidelines.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-name">Controle humano sobre IA</div>
+        <div class="concept-en">Human control over AI</div>
+        <div class="concept-desc">Quem decide o que os algoritmos fazem e como são supervisionados. Paralelo direto com a opacidade das community guidelines.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── FIT ── -->
+  <div class="section">
+    <div class="section-label">Parte 4</div>
+    <h2 class="section-title">Por que ela é <em>a certa</em></h2>
+    <div class="fit-grid">
+      <div class="fit-item"><div class="fit-dot"></div><div><div class="fit-label">Temático</div><div class="fit-desc">AEQUITAS investiga discriminação algorítmica com recorte de gênero e LGBTQI+ exatamente o eixo da sua proposta.</div></div></div>
+      <div class="fit-item"><div class="fit-dot"></div><div><div class="fit-label">Teórico</div><div class="fit-desc">Imaginários sociotécnicos, desigualdade e gestão algorítmica são ferramentas que você já mobiliza implicitamente.</div></div></div>
+      <div class="fit-item"><div class="fit-dot"></div><div><div class="fit-label">Metodológico</div><div class="fit-desc">Sartori trabalha com métodos mistos, revisão de políticas de plataformas e entrevistas em linha com o seu design.</div></div></div>
+      <div class="fit-item"><div class="fit-dot"></div><div><div class="fit-label">Institucional</div><div class="fit-desc">Você estudou em Bologna, conhece o ambiente. Pode mencionar isso no e-mail de forma natural e estratégica.</div></div></div>
+      <div class="fit-item"><div class="fit-dot"></div><div><div class="fit-label">Programático</div><div class="fit-desc">Sartori é docente no NASP-SOMET, que tem linhas em sociedade digital, gênero e sexualidade.</div></div></div>
+      <div class="fit-item"><div class="fit-dot" style="background:var(--gold)"></div><div><div class="fit-label">O que você acrescenta</div><div class="fit-desc">Saúde sexual e direitos reprodutivos + perspectiva decolonial feminista, ângulos que ela ainda não explorou.</div></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── ALINHAMENTO ── -->
+  <div class="section">
+    <div class="align-box">
+      <div class="align-title">A pergunta de fundo é a mesma</div>
+      <p class="align-para">O projeto AEQUITAS investiga quais corpos, vozes e conhecimentos os sistemas algorítmicos consideram legítimos em recrutamento, imagem médica e evasão escolar. Você propõe a <em>mesma pergunta</em> num contexto diferente: saúde sexual e LGBTQI+ nas redes sociais.</p>
+      <p class="align-para">No artigo com a Collett (2025), Sartori mostra que imaginários sobre desigualdade moldam ativamente o design dos sistemas de IA. Você pode usar esse mesmo quadro para analisar as <em>community guidelines</em> do Instagram e do TikTok.</p>
+      <p class="align-para">No artigo com a Theodorou (2022), algoritmos são descritos como <strong>"lupas"</strong>: não criam desigualdades do nada, amplificam as que já existem. Quando o TikTok suprime conteúdo sobre prazer feminino mas permite o masculino, ele não inventa uma assimetria ele a amplifica.</p>
+      <p class="align-para">No capítulo com a Arcidiacono (2024), a gestão algorítmica opera por invisibilização: punição sem notificação, sem explicação, sem recurso claro. Isso é <em>exatamente</em> o que as criadoras de conteúdo descrevem quando falam de shadowbanning.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── E-MAIL ── -->
+  <div class="section">
+    <div class="section-label">Parte 5</div>
+    <h2 class="section-title">O e-mail de <em>primeiro contato</em></h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Três versões disponíveis: escolha na reunião de amanhã qual objetivo faz mais sentido para o momento da Jennifer.</p>
+
+    <div class="letter-tabs">
+      <button class="letter-tab active" onclick="showLetter(0)">Versão Original</button>
+      <button class="letter-tab" onclick="showLetter(1)">Versão A Construir relação</button>
+      <button class="letter-tab" onclick="showLetter(2)">Versão B Pedir feedback</button>
+    </div>
+
+    <div class="letter-box">
+      <div class="letter-label">Para</div>
+      <div class="letter-value">l.sartori@unibo.it</div>
+      <div class="letter-label">Assunto</div>
+      <div class="letter-value">Expression of Interest – PhD Research on Algorithmic Gender Bias and Sexual Health Content</div>
+
+      <div class="letter-content active" id="letter-0">
+        <div class="letter-body">Dear Professor Sartori,
+
+My name is Jennifer Morel Hartmann, and I am a Brazilian researcher with a background in Political Sociology (MA, Federal University of Santa Catarina) and Gender and Women's Studies (GEMMA Erasmus Mundus, Universities of Bologna and Oviedo). I am reaching out to express my strong interest in pursuing doctoral research under your supervision.
+
+My research adopts a sociotechnical perspective to investigate algorithmic inequalities on platforms like Instagram and TikTok, specifically regarding the filtering of sexual health information for women and LGBTQI+ people. I aim to analyze how sociotechnical imaginaries embedded in community guidelines and moderation practices reproduce gender biases. My methodology combines a desk review of Digital Services Act (DSA) transparency reports with qualitative case studies of content creators.
+
+I was particularly drawn to your leadership in the AEQUITAS project. My current work as a researcher for the Center for Intimacy Justice on a UNESCO-commissioned study regarding social media filtering practices directly resonates with your focus on algorithmic discrimination. In particular, I found the "frames" of gender bias explored in Clementine Collett's work very insightful; I see a clear parallel between those sociotechnical imaginaries and the way platforms justify the suppression of sexual health content under the guise of 'safety'. I believe my focus on sexual and reproductive health rights could offer a complementary dimension to your current investigations.
+
+Having studied at the University of Bologna during my master's, I am eager to return to its vibrant intellectual environment. The NASP-SOMET programme appears to be the ideal fit for the interdisciplinary nature of my project.
+
+Would you be available for a brief introductory meeting (online) to discuss whether my project aligns with your research goals and the possibilities for supervision? I would be happy to share my full proposal and CV beforehand.
+
+Thank you for your time and for your inspiring work.
+
+Warm regards,
+Jennifer Morel Hartmann</div>
+        <div class="letter-sig">jennifer.m.hartmann@gmail.com | +55 48 99931 8507</div>
+      </div>
+
+      <div class="letter-content" id="letter-1">
+        <div class="letter-body">Dear Professor Sartori,
+
+My name is Jennifer Morel Hartmann. I am a Brazilian researcher with a background in Political Sociology (MA, Federal University of Santa Catarina) and Gender and Women's Studies (GEMMA Erasmus Mundus, Universities of Bologna and Oviedo, 110 e lode). I am currently working as a researcher for the Center for Intimacy Justice on a UNESCO-commissioned study on social media filtering practices affecting sexuality education content.
+
+I am writing to introduce myself ahead of my application to the NASP-SOMET PhD programme for the 2026/2027 academic year. My research investigates how algorithmic systems on platforms like Instagram and TikTok disproportionately suppress sexual health content produced by and for women and LGBTQI+ communities. I approach this through a sociotechnical lens, combining a desk review of Digital Services Act transparency reports with qualitative case studies of content creators.
+
+Your work has been central to shaping my project. Reading your work with Clementine Collett on sociotechnical imaginaries in AI recruitment technology helped me articulate something I had observed empirically in my current research: the same imaginaries that frame gender bias in hiring algorithms appear to operate — often more covertly — in content moderation systems. The 'structural frame' Collett identifies in recruitment AI maps closely onto the way platforms justify the suppression of sexual health content under the guise of safety and community standards. I am curious whether you see this parallel as analytically productive, or whether the moderation context requires a different conceptual toolkit.
+
+I am also aware of the AEQUITAS project and find the focus on algorithmic discrimination targeting gender and LGBTQI+ bias directly resonant with the questions I am pursuing. My current research with CIJ and UNESCO offers an empirical dimension — interviews with content creators from Latin America, Africa, Asia, and Europe — that I believe could speak to and extend the questions the project is exploring.
+
+Having studied at the University of Bologna during my master's, I am genuinely eager to return to its intellectual environment, and the NASP-SOMET programme seems the right home for this research.
+
+I hope this note is useful context ahead of the upcoming call. I would be glad to share my full proposal and CV if that would be of interest.
+
+Thank you for your time and for your inspiring work.
+
+Warm regards,
+Jennifer Morel Hartmann</div>
+        <div class="letter-sig">jennifer.m.hartmann@gmail.com | +55 48 99931 8507</div>
+      </div>
+
+      <div class="letter-content" id="letter-2">
+        <div class="letter-body">Dear Professor Sartori,
+
+My name is Jennifer Morel Hartmann. I am a Brazilian researcher with a background in Political Sociology (MA, Federal University of Santa Catarina) and Gender and Women's Studies (GEMMA Erasmus Mundus, Universities of Bologna and Oviedo, 110 e lode). I am currently working as a researcher for the Center for Intimacy Justice on a UNESCO-commissioned study on social media filtering practices affecting sexuality education content.
+
+I am writing ahead of my application to the NASP-SOMET PhD programme for the 2026/2027 academic year, and I would be grateful for the opportunity to speak with you briefly about whether my research project aligns with your current work.
+
+My project investigates how algorithmic systems on platforms like Instagram and TikTok disproportionately suppress sexual health content produced by and for women and LGBTQI+ communities. I approach this through a sociotechnical lens, combining a desk review of Digital Services Act transparency reports with qualitative case studies of content creators.
+
+Your work has been formative in shaping this project. Reading your work with Clementine Collett on sociotechnical imaginaries in AI recruitment technology helped me sharpen a key argument: the imaginaries that frame gender bias in hiring algorithms seem to operate — often more covertly — in content moderation systems as well. The 'structural frame' Collett identifies maps closely onto the way platforms justify the suppression of sexual health content under the guise of safety and community standards. I am genuinely uncertain whether this conceptual transfer holds across contexts, and that is precisely the kind of question I would welcome your perspective on.
+
+I am also aware of the AEQUITAS project and believe my current empirical work — interviews with content creators from Latin America, Africa, Asia, and Europe — engages questions adjacent to those the project is exploring, from a sexual and reproductive health rights angle that I believe remains underexplored in the algorithmic discrimination literature.
+
+Would you be available for a brief conversation of around 20 minutes — online, at your convenience — to discuss whether my project is a fit with your research agenda? I would be happy to share my full proposal and CV beforehand.
+
+Thank you for your time.
+
+Warm regards,
+Jennifer Morel Hartmann</div>
+        <div class="letter-sig">jennifer.m.hartmann@gmail.com | +55 48 99931 8507</div>
+      </div>
+    </div>
+
+    <!-- Dica -->
+    <div class="tip-box" style="margin-top:20px;">
+      <div class="tip-title">Dica de Diva para o Zoom</div>
+      <div class="tip-text">Se a Sartori responder e marcarem uma chamada, tenha em mente uma crítica ou expansão sobre o texto da Collett. Algo como: <em>"Achei fascinante como a Collett identifica o frame estrutural na IA de recrutamento, e estou curiosa para ver se no Instagram esse frame é substituído por um viés puramente comercial/moral."</em> Isso mostra que você não apenas lê você pensa criticamente.</div>
+    </div>
+
+    <!-- Orientações de envio -->
+    <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:28px 32px;margin-top:16px;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Orientações de envio</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;gap:12px;font-size:13.5px;"><span style="color:var(--rose);flex-shrink:0;">·</span><span>Envie diretamente para l.sartori@unibo.it, sem cópia para outras pessoas.</span></div>
+        <div style="display:flex;gap:12px;font-size:13.5px;"><span style="color:var(--rose);flex-shrink:0;">·</span><span>Não anexe documentos no primeiro contato, ofereça enviá-los se ela demonstrar interesse.</span></div>
+        <div style="display:flex;gap:12px;font-size:13.5px;"><span style="color:var(--rose);flex-shrink:0;">·</span><span>Melhor horário: <strong>segunda a quinta, entre 2h e 4h (Florianópolis)</strong> = 7h–9h em Bologna. Primeiro e-mail do dia.</span></div>
+        <div style="display:flex;gap:12px;font-size:13.5px;"><span style="color:var(--rose);flex-shrink:0;">·</span><span>Evite sextas-feiras, fins de semana e férias acadêmicas italianas (agosto e fevereiro).</span></div>
+        <div style="display:flex;gap:12px;font-size:13.5px;"><span style="color:var(--rose);flex-shrink:0;">·</span><span>Sem resposta em 2–3 semanas: follow-up gentil (coberto pelo Módulo 2).</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── LEITURAS ── -->
+  <div class="section">
+    <div class="section-label">Leituras recomendadas</div>
+    <h2 class="section-title">O que ler antes de <em>entrar em contato</em></h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Esses textos não são da Sartori diretamente, mas saem dos mesmos projetos e do mesmo campo que ela habita. Lê-los te prepara para conversar com ela com profundidade real.</p>
+    <div class="reading-list">
+      <div class="reading-item">
+        <div class="reading-icon">📄</div>
+        <div>
+          <div class="reading-title">Collett, C. I. — Framing gender bias in the design of AI recruitment technology</div>
+          <div class="reading-meta">PhD thesis, University of Oxford, 2024</div>
+          <div class="reading-why">Coautora do artigo mais recente de Sartori. Três frames (intrapessoal, estrutural, estatístico) transferíveis para análise das community guidelines das plataformas.</div>
+        </div>
+      </div>
+      <div class="reading-item">
+        <div class="reading-icon">📄</div>
+        <div>
+          <div class="reading-title">Balestri, R. — Examining multimodal gender and content bias in ChatGPT-4o</div>
+          <div class="reading-meta">Università di Bologna, 2025</div>
+          <div class="reading-why">Pesquisador da sua futura casa. Mostra que conteúdo sobre mulheres enfrenta regulação mais rígida que o masculino o argumento que você quer demonstrar no Instagram e TikTok.</div>
+        </div>
+      </div>
+      <div class="reading-item">
+        <div class="reading-icon">📄</div>
+        <div>
+          <div class="reading-title">Dorn, R. et al. — Harmful speech detection by language models exhibits gender-queer dialect bias</div>
+          <div class="reading-meta">University of Southern California, 2024</div>
+          <div class="reading-why">Sistemas de moderação sinalizam posts de pessoas trans e não-binárias como tóxicos. Conecta diretamente com o problema central da sua pesquisa.</div>
+        </div>
+      </div>
+      <div class="reading-item">
+        <div class="reading-icon">📄</div>
+        <div>
+          <div class="reading-title">Governance of discriminatory content in conversational AIs: a cross-platform and cross-cultural analysis</div>
+          <div class="reading-meta">Information, Communication & Society, 2025</div>
+          <div class="reading-why">Framework de auditoria para conteúdo discriminatório útil para estruturar a análise dos relatórios DSA na sua metodologia.</div>
+        </div>
+      </div>
+      <div class="reading-item">
+        <div class="reading-icon">📄</div>
+        <div>
+          <div class="reading-title">AI embedded bias on social platforms</div>
+          <div class="reading-meta">2025, artigo de revisão</div>
+          <div class="reading-why">Framing próximo do que Sartori e Theodorou chamam de "lupa" e do que Noble chama de opressão algorítmica que você já cita no seu projeto.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── CALENDÁRIO ── -->
+  <div class="section">
+    <div class="section-label">Calendário</div>
+    <h2 class="section-title">O que fazer e <em>quando</em></h2>
+
+    <div class="cal-wrap">
+      <div class="cal-month-label">Maio 2026</div>
+      <div class="cal-items">
+        <div class="cal-item done">
+          <div class="cal-date">Concluído</div>
+          <div><div class="cal-badge badge-done">Concluído</div><div class="cal-title">Pesquisa da orientadora</div><div class="cal-desc">Perfil da Prof.ª Laura Sartori, projeto AEQUITAS, publicações relevantes, análise de fit tudo pronto neste documento.</div></div>
+        </div>
+        <div class="cal-item done">
+          <div class="cal-date">Concluído</div>
+          <div><div class="cal-badge badge-done">Concluído</div><div class="cal-title">E-mail de primeiro contato</div><div class="cal-desc">Três versões redigidas. Escolha final na reunião de amanhã.</div></div>
+        </div>
+        <div class="cal-item done">
+          <div class="cal-date">Concluído</div>
+          <div><div class="cal-badge badge-done">Concluído</div><div class="cal-title">CV acadêmico rascunho</div><div class="cal-desc">Estrutura completa para o NASP. Aguarda confirmações da Jennifer (títulos de teses, conferências, relatório UNESCO).</div></div>
+        </div>
+        <div class="cal-item now">
+          <div class="cal-date">15 de maio<br>Amanhã</div>
+          <div><div class="cal-badge badge-now">Agora</div><div class="cal-title">Reunião de diagnóstico Módulo 1</div><div class="cal-desc">Confirmar informações do CV · Decidir versão do e-mail · Mapear estado do projeto · Alinhar próximos módulos.</div></div>
+        </div>
+        <div class="cal-item urgent">
+          <div class="cal-date">16–23 de maio</div>
+          <div><div class="cal-badge badge-urgent">Urgente</div><div class="cal-title">Finalizar CV + enviar e-mail para a Sartori</div><div class="cal-desc">Preencher os campos [CONFIRM] do CV, 1 rodada de revisão · Agendar envio para terça-quinta, 2h–4h (Florianópolis).</div></div>
+        </div>
+        <div class="cal-item urgent">
+          <div class="cal-date">Maio, antes<br>do edital</div>
+          <div><div class="cal-badge badge-urgent">Urgente</div><div class="cal-title">Reformulação do projeto de pesquisa</div><div class="cal-desc">Objetivo geral · Perguntas analíticas · Hipóteses · Metodologia precisa (recorte, critérios, protocolo) · Adaptação ao formulário do NASP.</div></div>
+        </div>
+      </div>
+
+      <div class="cal-month-label">Junho 2026</div>
+      <div class="cal-items">
+        <div class="cal-item urgent">
+          <div class="cal-date">Final de maio /<br>início de junho</div>
+          <div><div class="cal-badge badge-urgent">Monitorar</div><div class="cal-title">Edital 2026/2027 abre</div><div class="cal-desc">Acompanhar semanalmente nasp.eu/training/how-to-apply/calls-for-application.html · Baixar formulário do projeto assim que disponível.</div></div>
+        </div>
+        <div class="cal-item deadline">
+          <div class="cal-date">~13 de junho<br>(estimado)</div>
+          <div><div class="cal-badge badge-deadline">Prazo Final</div><div class="cal-title">Inscrição NASP-SOMET</div><div class="cal-desc">Upload: CV · Projeto no formulário oficial · Diploma Supplement em inglês ou italiano · €50 de taxa. Tudo pela plataforma da Unimi.</div></div>
+        </div>
+      </div>
+
+      <div class="cal-month-label">Junho e Julho 2026</div>
+      <div class="cal-items">
+        <div class="cal-item interview">
+          <div class="cal-date">~25 jun e<br>1 jul (est.)</div>
+          <div><div class="cal-badge badge-interview">Seleção</div><div class="cal-title">Avaliação de qualificações + entrevistas</div><div class="cal-desc">A banca avalia CV e projeto · Shortlist publicada no NASP e Unimi · Entrevistas com candidatas selecionadas.</div></div>
+        </div>
+        <div class="cal-item enroll">
+          <div class="cal-date">~14–18 jul<br>(estimado)</div>
+          <div><div class="cal-badge badge-enroll">Matrícula</div><div class="cal-title">Resultado e matrícula</div><div class="cal-desc">Ranking final publicado na plataforma de admissões da Unimi · Candidatas aprovadas têm prazo curto para se matricular.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--gold-light);border:1px solid #E8D4A0;border-radius:12px;padding:16px 20px;margin-top:20px;font-size:13px;color:var(--ink);">
+      <strong>Atenção:</strong> As datas de junho e julho são estimativas baseadas no calendário de 2025. Monitorar o site do NASP semanalmente a partir de agora.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── PRÓXIMAS TAREFAS ── -->
+  <div class="section">
+    <div class="section-label">Próximos passos</div>
+    <h2 class="section-title">O que vem depois deste <em>módulo</em></h2>
+    <div class="tasks-grid">
+      <div class="task-card mod2">
+        <div class="task-num">Módulo 2</div>
+        <div class="task-title">Projeto de pesquisa</div>
+        <ul class="task-items">
+          <li>Definir objetivo geral e objetivos específicos</li>
+          <li>Reformular perguntas de pesquisa (mais analíticas)</li>
+          <li>Construir hipóteses</li>
+          <li>Precisar recorte temporal, geográfico e critérios de inclusão</li>
+          <li>Integrar os três métodos propostos</li>
+          <li>Adaptar ao formulário oficial do NASP</li>
+        </ul>
+      </div>
+      <div class="task-card mod3">
+        <div class="task-num">Módulo 3</div>
+        <div class="task-title">CV acadêmico versão final</div>
+        <ul class="task-items">
+          <li>Preencher todos os campos [CONFIRM]</li>
+          <li>Adicionar ORCID / Google Scholar se disponível</li>
+          <li>Listar conferências com títulos e anos</li>
+          <li>Confirmar status do relatório UNESCO</li>
+          <li>Revisão final de linguagem e formato</li>
+        </ul>
+      </div>
+      <div class="task-card mod4">
+        <div class="task-num">Módulo 4</div>
+        <div class="task-title">Outros programas</div>
+        <ul class="task-items">
+          <li>Doutorado em Gênero e Políticas Públicas, Valência</li>
+          <li>Doutorado Interdisciplinar de Gênero, UAM</li>
+          <li>Doutorado em Estudos Feministas, UCM</li>
+          <li>Pesquisa de orientadoras em cada programa</li>
+          <li>E-mails de contato adaptados</li>
+        </ul>
+      </div>
+      <div class="task-card mod5">
+        <div class="task-num">Módulo 5</div>
+        <div class="task-title">Preparação para a entrevista</div>
+        <ul class="task-items">
+          <li>Simulação de entrevista com banca do NASP</li>
+          <li>Argumentação do projeto em inglês</li>
+          <li>Defesa das escolhas metodológicas</li>
+          <li>Preparação para perguntas sobre publicações</li>
+          <li>Estratégia para ausência de artigos peer-reviewed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RODAPÉ ── -->
+  <div style="text-align:center;padding-top:40px;border-top:1px solid var(--border);">
+    <div style="font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:var(--muted);margin-bottom:8px;">Para um Futuro Feminista</div>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em;">Consultoria por Bruna Fani Duarte Rocha · Maio de 2026</div>
+  </div>
+
+</div>
+
+<button class="print-btn" onclick="window.print()">
+  ↓ Salvar PDF
+</button>
+
+<script>
+function showLetter(idx) {
+  document.querySelectorAll('.letter-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.letter-content').forEach((c, i) => c.classList.toggle('active', i === idx));
+}
+</script>
+</body>
+</html>
